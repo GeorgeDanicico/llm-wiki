@@ -1,5 +1,12 @@
 # Wiki Log
 
+## 2026-12-03 — TTL selection learning session ingestion
+
+- Preserved the learning-session summary for topic 105 (time-to-live selection) verbatim beneath capture metadata as a new immutable source under `sources/notes/reliability/`.
+- Added a focused [TTL selection](wiki/reliability/ttl-selection.md) page (staleness versus refresh load, refresh load ≈ hot keys / TTL, staleness decided first, a worked capacity check, the TTL as a backstop for missed invalidations, an applied profile-service scenario) and a library-note entry; linked it from the cache-aside and cache-invalidation-races pages.
+- Updated reliability, library-note, source-category, source-catalog, and root indexes; registered four review questions (REL-TTL-001 through REL-TTL-004), which feed the flashcards.
+- No documentation was fetched during the session; figures are illustrative and the delayed-second-delete mitigation is marked unverified. The page agrees with the freshness-contract guidance on the cache-stampedes page; no conflicting wiki claims were identified.
+
 ## 2026-11-25 — Cache invalidation races learning session ingestion
 
 - Preserved the learning-session summary for topic 106 (cache invalidation races) verbatim beneath capture metadata as a new immutable source under `sources/notes/reliability/`.

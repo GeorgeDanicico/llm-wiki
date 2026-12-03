@@ -1,5 +1,6 @@
 # Notes
 
+- [105. Time-to-live selection — learning session](ttl-selection.md) — user-supplied learning-session summary covering the staleness-versus-refresh-load trade-off, hot keys divided by TTL, staleness-first selection, and the TTL as an invalidation backstop.
 - [106. Cache invalidation races — learning session](cache-invalidation-races.md) — user-supplied learning-session summary covering a reader's stale fill after a writer's delete, TTL-bounded damage, timeline reading, and why delete-first widens the window.
 - [004. Dependency injection — learning session](dependency-injection.md) — user-supplied learning-session summary covering constructor injection versus constructing inside a class, injection styles, and over-long constructors.
 - [003. Dependency inversion — learning session](dependency-inversion.md) — user-supplied learning-session summary covering business-owned ports, infrastructure adapters, leaky ports, and the distinction from dependency injection.

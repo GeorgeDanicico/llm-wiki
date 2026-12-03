@@ -21,7 +21,7 @@ What gets lost is the **invalidation**, not a cache update: the writer's delete 
 
 The stale value stays until the TTL expires, or until the next write's `DEL` clears it. The TTL counts from the reader's late `SET`, not from the write, so the worst case is a full TTL of wrong data. Without a TTL the stale value can stay indefinitely. The TTL is the safety net that caps how long a race does damage. [Source](../../sources/notes/reliability/cache-invalidation-races-learning-session.md#core-idea)
 
-This extends the [TTL semantics](cache-aside.md#ttl-semantics) on the cache-aside page, where the TTL starts when the key is written.
+This extends the [TTL semantics](cache-aside.md#ttl-semantics) on the cache-aside page, where the TTL starts when the key is written. [TTL selection](ttl-selection.md#the-ttl-as-a-backstop) covers choosing the TTL as a backstop for missed invalidations.
 
 ## Where the gap sits in code
 

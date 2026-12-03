@@ -20,6 +20,7 @@ Data-access notes are cataloged in the [data-access source index](notes/data-acc
 
 | Source | Type | Captured | Compiled knowledge |
 | --- | --- | --- | --- |
+| [`notes/reliability/ttl-selection-learning-session.md`](notes/reliability/ttl-selection-learning-session.md) | User-supplied learning-session summary | 2026-12-03 | [Library entry](../wiki/library/notes/ttl-selection.md), [TTL selection](../wiki/reliability/ttl-selection.md) |
 | [`notes/reliability/cache-invalidation-races-learning-session.md`](notes/reliability/cache-invalidation-races-learning-session.md) | User-supplied learning-session summary | 2026-11-25 | [Library entry](../wiki/library/notes/cache-invalidation-races.md), [Cache invalidation races](../wiki/reliability/cache-invalidation-races.md) |
 | [`notes/architecture/dependency-injection-learning-session.md`](notes/architecture/dependency-injection-learning-session.md) | User-supplied learning-session summary | 2026-10-22 | [Library entry](../wiki/library/notes/dependency-injection.md), [Dependency injection](../wiki/architecture/dependency-injection.md) |
 | [`notes/architecture/dependency-inversion-learning-session.md`](notes/architecture/dependency-inversion-learning-session.md) | User-supplied learning-session summary | 2026-10-22 | [Library entry](../wiki/library/notes/dependency-inversion.md), [Dependency inversion](../wiki/architecture/dependency-inversion.md) |
