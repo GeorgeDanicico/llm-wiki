@@ -2,6 +2,7 @@
 
 Immutable source material about service reliability, caching, and downstream protection.
 
+- [105. Time-to-live selection — learning session](ttl-selection-learning-session.md) — user-supplied learning-session summary about acceptable staleness versus refresh load, hot keys divided by TTL, and the TTL as an invalidation backstop; captured on 2026-12-03.
 - [106. Cache invalidation races — learning session](cache-invalidation-races-learning-session.md) — user-supplied learning-session summary about a reader repopulating stale data after a writer's delete, TTL-bounded damage, timeline reading, and delete-first ordering; captured on 2026-11-25.
 - [103. Write-through caching — second learning session](write-through-caching-transactional-learning-session.md) — user-supplied learning-session summary about write latency compared with cache-aside, the read-through pairing, a cache written before the transaction commits, bypassing writers, and write-heavy fit; captured on 2026-10-20.
 - [103. Write-through caching — learning session](write-through-caching-learning-session.md) — user-supplied learning-session summary about the synchronous write path, write latency, consistency assumptions, concurrent-writer staleness, and bypassing writers; captured on 2026-10-10.

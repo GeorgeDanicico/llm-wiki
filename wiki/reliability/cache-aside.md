@@ -47,7 +47,7 @@ The trace makes three database queries.
 
 ## Freshness versus database load
 
-The cache holds a copy, so a database update is not visible until the key expires or is evicted. A short TTL gives fresher data at the cost of more misses and database load; a long TTL gives fewer reads but staler data. In the source's words, the TTL is how stale you can afford to be. [Source](../../sources/notes/reliability/cache-aside-learning-session.md#trade-off--common-mistake)
+The cache holds a copy, so a database update is not visible until the key expires or is evicted. A short TTL gives fresher data at the cost of more misses and database load; a long TTL gives fewer reads but staler data. In the source's words, the TTL is how stale you can afford to be. [Source](../../sources/notes/reliability/cache-aside-learning-session.md#trade-off--common-mistake) [TTL selection](ttl-selection.md) shows how to estimate the refresh load of a TTL and choose it from the staleness budget.
 
 Decision rule from the source: cache rarely changing data, such as product descriptions, with a long TTL. Never serve decision-critical data, such as stock at checkout, from the cache; at most cache a display value with a very short TTL. [Source](../../sources/notes/reliability/cache-aside-learning-session.md#trade-off--common-mistake) This agrees with the freshness-contract framing on [Cache stampedes](cache-stampedes.md#freshness-and-stale-serving).
 

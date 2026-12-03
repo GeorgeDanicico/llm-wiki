@@ -445,3 +445,43 @@ Expected points:
 - No: it widens the race window.
 - Between the delete and the commit, any reader misses, reads the old value from the database, and caches it.
 - A database failure after the delete is mostly harmless (one extra miss); the real problem is the larger window.
+
+## REL-TTL-001 — What two things does a cache TTL trade against each other, and which should you decide first?
+
+Source: [TTL selection](../../wiki/reliability/ttl-selection.md#choosing-a-ttl)
+
+Expected points:
+
+- Staleness (how out of date a cached value may be) against refresh load (reloads that expiry sends to the database).
+- Decide the acceptable staleness first: it is a business limit and sets the maximum TTL.
+- Then compute the refresh load and check that the database can absorb it.
+
+## REL-TTL-002 — 2,000 hot keys are cached with a 60-second TTL. About how many reloads per second does expiry cause, and what happens at a 6-second TTL?
+
+Source: [TTL selection](../../wiki/reliability/ttl-selection.md#estimating-refresh-load)
+
+Expected points:
+
+- About 33 per second on average (2,000 / 60), because each hot key misses about once per TTL regardless of traffic.
+- At 6 seconds, about 333 per second: a TTL ten times shorter means ten times the load.
+- The average hides bursts when keys were cached, and so expire, together.
+
+## REL-TTL-003 — Your staleness budget requires a TTL whose refresh load exceeds the database's headroom. What does that tell you, and what are your options?
+
+Source: [TTL selection](../../wiki/reliability/ttl-selection.md#choosing-a-ttl)
+
+Expected points:
+
+- A TTL alone cannot meet that staleness budget.
+- Negotiate the budget with the product owner, or invalidate on write and use a longer TTL as a backstop, or do not cache that data.
+- Do not simply lengthen the TTL to fit the database, because that silently changes a business decision.
+
+## REL-TTL-004 — You delete the cache key on every write. Why can the TTL be longer, and what does that longer TTL now cost?
+
+Source: [TTL selection](../../wiki/reliability/ttl-selection.md#the-ttl-as-a-backstop)
+
+Expected points:
+
+- Normal freshness comes from the invalidation, so the TTL no longer has to match the staleness budget, and refresh load drops.
+- Invalidation can be missed: a reader race, a failed delete, or a writer that bypasses the code.
+- Then only the TTL ends the staleness, so a longer TTL means a longer worst case; it becomes "how long we can tolerate a missed invalidation".
