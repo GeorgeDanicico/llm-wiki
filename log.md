@@ -1,5 +1,13 @@
 # Wiki Log
 
+## 2026-12-03 — Upstream and downstream dependencies conversation ingestion
+
+- Preserved a user–AI assistant conversation about upstream and downstream dependencies beneath capture metadata as a new immutable source under `sources/notes/architecture/`; the user's messages are verbatim and one assistant paragraph about wiki coverage is summarized.
+- Added a focused [Upstream and downstream dependencies](wiki/architecture/upstream-and-downstream-dependencies.md) page (the per-call service-call definition, contract versus implementation, a detailed text diagram of the client, auth, client-facing, and internal services, failure propagation and caller-side protection, the opposite supply-chain convention, and how events flip the data direction) and a library-note entry.
+- Preserved the user's mixed-convention statement and the assistant's reading of it as a recorded disagreement; the page defaults to the service-call convention.
+- Updated architecture, library-note, source-category, source-catalog, and root indexes; registered four review questions (ARCH-UD-001 through ARCH-UD-004), which feed the flashcards.
+- The definitions come from the assistant's general knowledge and no documentation was fetched; they are marked unverified. Whether Z calls Y or consumes its events was not confirmed. No conflicting wiki claims were identified.
+
 ## 2026-12-03 — TTL selection learning session ingestion
 
 - Preserved the learning-session summary for topic 105 (time-to-live selection) verbatim beneath capture metadata as a new immutable source under `sources/notes/reliability/`.
