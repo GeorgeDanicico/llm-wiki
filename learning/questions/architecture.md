@@ -81,3 +81,46 @@ Expected points:
 - A long constructor is a symptom that the class has too many reasons to change; the fix is splitting it or grouping related collaborators behind a smaller abstraction.
 - Field injection hides the symptom, prevents `final` fields, allows half-built objects, and needs a container or reflection in tests.
 - A builder only repackages the same arguments; builders suit value objects with many optional fields, not services.
+
+## ARCH-UD-001 — Service Z calls service Y's API. In the service-call convention, which is upstream and which is downstream, and which side needs timeouts and retries?
+
+Source: [Upstream and downstream dependencies](../../wiki/architecture/upstream-and-downstream-dependencies.md#the-notion-in-one-line)
+
+Expected points:
+
+- Y is Z's downstream dependency; Z is an upstream caller (client, consumer, dependent) of Y.
+- Requests travel upstream to downstream; slowness and failures travel back to the caller.
+- The upstream caller, Z, needs the protection: timeouts, retries, circuit breakers, and fallbacks.
+
+## ARCH-UD-002 — A client calls client-facing service Y, Y calls auth service X to validate, and internal service Z calls Y. Classify each call, and explain why "internal versus client-facing" does not decide direction.
+
+Source: [Upstream and downstream dependencies](../../wiki/architecture/upstream-and-downstream-dependencies.md#the-x-y-z-example)
+
+Expected points:
+
+- Client → Y and Z → Y: Y is downstream of both. Y → X: Y is upstream, X is downstream.
+- Upstream and downstream describe one call, not a fixed position; Y is downstream of Z and upstream of X.
+- Who calls whom decides direction; Z is internal but still upstream of Y because it makes the call.
+- The auth service is a leaf that nearly everything calls, so it is downstream of nearly everything and its outage hurts everyone.
+
+## ARCH-UD-003 — Why can "Y is the upstream dependency of Z" and "Y is Z's downstream" both be heard about the same relationship?
+
+Source: [Upstream and downstream dependencies](../../wiki/architecture/upstream-and-downstream-dependencies.md#two-conventions-for-the-same-words)
+
+Expected points:
+
+- They come from two opposite conventions.
+- Service-call (runtime) convention: the callee Y is downstream of its caller Z.
+- Supply-chain convention (libraries, patches, data pipelines): the origin Y is upstream of Z, which receives from it.
+- Neither is wrong alone; mixing them in one description causes contradictions, so state the direction explicitly.
+
+## ARCH-UD-004 — Z depends on Y's contract by consuming the events Y publishes to Kafka. Is Z upstream or downstream of Y, and how does that differ from Z calling Y's endpoint?
+
+Source: [Upstream and downstream dependencies](../../wiki/architecture/upstream-and-downstream-dependencies.md#events-can-flip-the-data-direction)
+
+Expected points:
+
+- With events, data flows from producer Y to consumer Z, so Z is downstream of Y.
+- With a synchronous call, the request goes from Z to Y, so Z is upstream of Y.
+- In both cases Z depends on Y's contract (API or event schema), so "the dependent is upstream" is not always true.
+- Say the direction explicitly ("Z calls Y" or "Z consumes Y's events") and protect the dependent side.
