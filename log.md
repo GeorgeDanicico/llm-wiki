@@ -1,5 +1,13 @@
 # Wiki Log
 
+## 2026-12-13 — Event sourcing conversation ingestion
+
+- Preserved a user–AI assistant conversation about event sourcing beneath capture metadata as a new immutable source under `sources/notes/distributed-systems/`; the user's notes and messages are verbatim, and a fetched Microsoft Azure Architecture Center page is summarized with one short quotation.
+- Added a focused [Event sourcing](wiki/distributed-systems/event-sourcing.md) page (core concepts, read models and CQRS, snapshots, optimistic concurrency with a version timeline, when the pattern is worth its cost, cheaper audit alternatives, and lock-in reduction) and a library-note entry; linked it from the optimistic-locking page.
+- Recorded the correction to the user's optimistic-concurrency wording ("no conflicts" versus "conflicts are rare and detected at save time").
+- Updated distributed-systems, library-note, source-category, source-catalog, and root indexes; registered five review questions (DIST-ES-001 through DIST-ES-005), which feed the flashcards.
+- The domain examples and the "history is a business requirement" test are the assistant's heuristics and are unverified; named products were not checked. No conflicting wiki claims were identified.
+
 ## 2026-12-03 — TTL selection learning session ingestion
 
 - Preserved the learning-session summary for topic 105 (time-to-live selection) verbatim beneath capture metadata as a new immutable source under `sources/notes/reliability/`.
