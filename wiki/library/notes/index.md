@@ -1,5 +1,6 @@
 # Notes
 
+- [Event sourcing — conversation](event-sourcing.md) — user notes on event sourcing with AI-assistant feedback, a Microsoft guidance check, and examples of when the pattern is worth its cost.
 - [Upstream and downstream dependencies — conversation](upstream-downstream-dependencies.md) — user–AI assistant conversation covering the service-call definition, a three-service authentication example, the opposite supply-chain convention, and event-driven direction.
 - [105. Time-to-live selection — learning session](ttl-selection.md) — user-supplied learning-session summary covering the staleness-versus-refresh-load trade-off, hot keys divided by TTL, staleness-first selection, and the TTL as an invalidation backstop.
 - [106. Cache invalidation races — learning session](cache-invalidation-races.md) — user-supplied learning-session summary covering a reader's stale fill after a writer's delete, TTL-bounded damage, timeline reading, and why delete-first widens the window.
