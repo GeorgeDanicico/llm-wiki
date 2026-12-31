@@ -1,11 +1,62 @@
 # Wiki Log
 
+## 2026-12-13 — Event sourcing conversation ingestion
+
+- Preserved a user–AI assistant conversation about event sourcing beneath capture metadata as a new immutable source under `sources/notes/distributed-systems/`; the user's notes and messages are verbatim, and a fetched Microsoft Azure Architecture Center page is summarized with one short quotation.
+- Added a focused [Event sourcing](wiki/distributed-systems/event-sourcing.md) page (core concepts, read models and CQRS, snapshots, optimistic concurrency with a version timeline, when the pattern is worth its cost, cheaper audit alternatives, and lock-in reduction) and a library-note entry; linked it from the optimistic-locking page.
+- Recorded the correction to the user's optimistic-concurrency wording ("no conflicts" versus "conflicts are rare and detected at save time").
+- Updated distributed-systems, library-note, source-category, source-catalog, and root indexes; registered five review questions (DIST-ES-001 through DIST-ES-005), which feed the flashcards.
+- The domain examples and the "history is a business requirement" test are the assistant's heuristics and are unverified; named products were not checked. No conflicting wiki claims were identified.
+
+## 2026-12-03 — Upstream and downstream dependencies conversation ingestion
+
+- Preserved a user–AI assistant conversation about upstream and downstream dependencies beneath capture metadata as a new immutable source under `sources/notes/architecture/`; the user's messages are verbatim and one assistant paragraph about wiki coverage is summarized.
+- Added a focused [Upstream and downstream dependencies](wiki/architecture/upstream-and-downstream-dependencies.md) page (the per-call service-call definition, contract versus implementation, a detailed text diagram of the client, auth, client-facing, and internal services, failure propagation and caller-side protection, the opposite supply-chain convention, and how events flip the data direction) and a library-note entry.
+- Preserved the user's mixed-convention statement and the assistant's reading of it as a recorded disagreement; the page defaults to the service-call convention.
+- Updated architecture, library-note, source-category, source-catalog, and root indexes; registered four review questions (ARCH-UD-001 through ARCH-UD-004), which feed the flashcards.
+- The definitions come from the assistant's general knowledge and no documentation was fetched; they are marked unverified. Whether Z calls Y or consumes its events was not confirmed. No conflicting wiki claims were identified.
+
+## 2026-12-03 — TTL selection learning session ingestion
+
+- Preserved the learning-session summary for topic 105 (time-to-live selection) verbatim beneath capture metadata as a new immutable source under `sources/notes/reliability/`.
+- Added a focused [TTL selection](wiki/reliability/ttl-selection.md) page (staleness versus refresh load, refresh load ≈ hot keys / TTL, staleness decided first, a worked capacity check, the TTL as a backstop for missed invalidations, an applied profile-service scenario) and a library-note entry; linked it from the cache-aside and cache-invalidation-races pages.
+- Updated reliability, library-note, source-category, source-catalog, and root indexes; registered four review questions (REL-TTL-001 through REL-TTL-004), which feed the flashcards.
+- No documentation was fetched during the session; figures are illustrative and the delayed-second-delete mitigation is marked unverified. The page agrees with the freshness-contract guidance on the cache-stampedes page; no conflicting wiki claims were identified.
+
+## 2026-11-25 — Cache invalidation races learning session ingestion
+
+- Preserved the learning-session summary for topic 106 (cache invalidation races) verbatim beneath capture metadata as a new immutable source under `sources/notes/reliability/`.
+- Added a focused [Cache invalidation races](wiki/reliability/cache-invalidation-races.md) page (non-atomic reader fill, TTL-bounded damage counted from the late `SET`, a Spring and Redis example, `SET`-versus-`DEL` timeline reading, why delete-first widens the window, mitigations named but not taught) and a library-note entry; linked it from the cache-aside page.
+- Preserved the tutor's and the learner's different framings of the safe ordering (separate systems with no spanning transaction versus a serial-units teaching model) without treating either as wrong.
+- Updated reliability, library-note, source-category, source-catalog, and root indexes; registered four review questions (REL-CIR-001 through REL-CIR-004), which feed the flashcards.
+- No documentation was fetched during the session; the mitigations are marked unverified. No conflicting wiki claims were identified.
+
+## 2026-11-23 — Public GitHub Pages site
+
+- Added `site-basic/`, a small public front end for GitHub Pages over the same generated cards and Learn pages: a topic and question of the day (date-seeded, the same for every visitor, no repeats within a cycle), random questions, the notes, and every question as a flashcard. It saves nothing.
+- Added `--site basic` to `scripts/build_flashcards.py` and switched the Pages workflow to it; the VPS image still builds the full study app with tracking and sync.
+- Replaced the full app's service worker on Pages with one that clears its caches and unregisters itself, so browsers that installed the old app switch over on their next visit.
+- Added JavaScript tests for the daily pick and routes, and Python tests for the site variants.
+
 ## 2026-11-02 — Write-behind caching learning session ingestion
 
 - Preserved the learning-session summary for topic 104 (write-behind caching) verbatim beneath capture metadata as a new immutable source under `sources/notes/reliability/`.
 - Added a focused [Write-behind caching](wiki/reliability/write-behind-caching.md) page (asynchronous write path with batching and coalescing, the loss window, crash, eviction, and flush-failure loss, a flusher that drops a write, a gold-balance restart scenario, durability-based fit, Hazelcast and Redis remarks) and a library-note entry; linked it from the write-through caching page.
 - Updated reliability, library-note, source-category, source-catalog, and root indexes; registered five review questions (REL-WB-001 through REL-WB-005), which feed the flashcards.
 - The Hazelcast and Redis remarks were checked against their documentation at the end of the session; the worked examples and fit guidance are not externally verified. No conflicting wiki claims were identified.
+
+## 2026-10-24 — Concurrency limits learning session ingestion
+
+- Preserved the learning-session summary for topic 137 (concurrency limits) verbatim beneath capture metadata as a new immutable source under `sources/notes/reliability/`.
+- Added a focused [Concurrency limits](wiki/reliability/concurrency-limits.md) page (in-flight versus arrival limits and Little's Law, choosing the limit from the scarcest resource, bounded waits with 503 and `Retry-After`, a `Semaphore` permit-leak example, per-instance limits against a shared database budget, static versus adaptive limits), a library-note entry, and a cross-link from the resilience controls section.
+- Updated reliability, library-note, source-category, source-catalog, and root indexes; registered four review questions (REL-CL-001 through REL-CL-004), which feed the flashcards.
+- No documentation was fetched during the session; the Netflix and Resilience4j remarks and the reading list are marked unverified. The per-instance scaling point agrees with the existing claim that autoscaling is not a bulkhead; no conflicting wiki claims were identified.
+
+## 2026-10-23 — Study site: device token helper and clearer token error
+
+- Raw device tokens stored in `PROGRESS_TOKEN_HASHES` instead of their hashes made the progress server exit at start, so the container restarted in a loop and every VPS deploy failed on llm-wiki. The server's error now names the entry and device and says it holds a raw token, without echoing the value.
+- Added `scripts/new_device_token.py`, which creates a token and prints the `name:sha256hex` entry to store, or hashes an existing token from stdin with `--hash-only`. `README.md` and the server's docstring now point to it. No knowledge content changed.
+- Validation: `python3 scripts/validate.py --base origin/main` and `python3 -m unittest discover -s tests`.
 
 ## 2026-10-22 — Dependency injection learning session ingestion
 

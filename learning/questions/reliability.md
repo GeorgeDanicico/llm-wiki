@@ -406,6 +406,130 @@ Expected points:
 - Keep a TTL as a backstop.
 
 
+## REL-CIR-001 — In cache-aside with update-then-delete, how can a reader put a stale value back into the cache after the writer's delete?
+
+Source: [Cache invalidation races](../../wiki/reliability/cache-invalidation-races.md#the-race)
+
+Expected points:
+
+- The reader's miss path (read from the database, then write to the cache) is not atomic.
+- The reader reads the old value, then pauses; the writer commits the new value and deletes the key, which is still empty.
+- The reader's late `SET` writes the old value, so the invalidation is lost.
+
+## REL-CIR-002 — After an invalidation race, how long does the stale value stay in the cache?
+
+Source: [Cache invalidation races](../../wiki/reliability/cache-invalidation-races.md#how-long-the-stale-value-lives)
+
+Expected points:
+
+- Until the TTL expires, counted from the reader's late `SET`, not from the write.
+- Or until the next write's delete clears it.
+- With no TTL it can stay indefinitely, so the TTL is the safety net that caps the damage.
+
+## REL-CIR-003 — Given an interleaved timeline of a cache-aside reader and a writer, what one question tells you whether the cache ends stale?
+
+Source: [Cache invalidation races](../../wiki/reliability/cache-invalidation-races.md#reading-a-timeline)
+
+Expected points:
+
+- Which happened last: the reader's `SET` or the writer's `DEL`?
+- If the `SET` came last, the cache holds the stale value.
+- If the `DEL` came last, it removes the stale value and the next read loads the fresh one.
+
+## REL-CIR-004 — A teammate proposes deleting the cache key before updating the database to avoid stale reads. Does it work?
+
+Source: [Cache invalidation races](../../wiki/reliability/cache-invalidation-races.md#delete-first-does-not-fix-it)
+
+Expected points:
+
+- No: it widens the race window.
+- Between the delete and the commit, any reader misses, reads the old value from the database, and caches it.
+- A database failure after the delete is mostly harmless (one extra miss); the real problem is the larger window.
+
+## REL-TTL-001 — What two things does a cache TTL trade against each other, and which should you decide first?
+
+Source: [TTL selection](../../wiki/reliability/ttl-selection.md#choosing-a-ttl)
+
+Expected points:
+
+- Staleness (how out of date a cached value may be) against refresh load (reloads that expiry sends to the database).
+- Decide the acceptable staleness first: it is a business limit and sets the maximum TTL.
+- Then compute the refresh load and check that the database can absorb it.
+
+## REL-TTL-002 — 2,000 hot keys are cached with a 60-second TTL. About how many reloads per second does expiry cause, and what happens at a 6-second TTL?
+
+Source: [TTL selection](../../wiki/reliability/ttl-selection.md#estimating-refresh-load)
+
+Expected points:
+
+- About 33 per second on average (2,000 / 60), because each hot key misses about once per TTL regardless of traffic.
+- At 6 seconds, about 333 per second: a TTL ten times shorter means ten times the load.
+- The average hides bursts when keys were cached, and so expire, together.
+
+## REL-TTL-003 — Your staleness budget requires a TTL whose refresh load exceeds the database's headroom. What does that tell you, and what are your options?
+
+Source: [TTL selection](../../wiki/reliability/ttl-selection.md#choosing-a-ttl)
+
+Expected points:
+
+- A TTL alone cannot meet that staleness budget.
+- Negotiate the budget with the product owner, or invalidate on write and use a longer TTL as a backstop, or do not cache that data.
+- Do not simply lengthen the TTL to fit the database, because that silently changes a business decision.
+
+## REL-TTL-004 — You delete the cache key on every write. Why can the TTL be longer, and what does that longer TTL now cost?
+
+Source: [TTL selection](../../wiki/reliability/ttl-selection.md#the-ttl-as-a-backstop)
+
+Expected points:
+
+- Normal freshness comes from the invalidation, so the TTL no longer has to match the staleness budget, and refresh load drops.
+- Invalidation can be missed: a reader race, a failed delete, or a writer that bypasses the code.
+- Then only the TTL ends the staleness, so a longer TTL means a longer worst case; it becomes "how long we can tolerate a missed invalidation".
+
+## REL-CL-001 — Why does a concurrency limit protect a slow, expensive endpoint better than a rate limit does?
+
+Source: [Concurrency limits](../../wiki/reliability/concurrency-limits.md#what-a-concurrency-limit-counts)
+
+Expected points:
+
+- A rate limit caps how many requests start per unit of time; a concurrency limit caps how many are running at the same moment.
+- By Little's Law, in-flight work ≈ arrival rate × latency, so under a fixed rate limit in-flight work grows when latency rises.
+- Example: 10 requests per second at 4 seconds is about 40 in flight; at 20 seconds it is about 200, and the rate limiter does not stop it.
+- Under a concurrency limit a slot frees only when a request finishes, fails, or times out, so new work enters only as fast as old work completes.
+
+## REL-CL-002 — Each PDF render needs about 500 MB of heap and one CPU core; the pod has 4 GB of heap for renders and 3 cores, and a render takes 2 seconds. What limit do you choose, and what is the maximum throughput?
+
+Source: [Concurrency limits](../../wiki/reliability/concurrency-limits.md#choosing-the-limit)
+
+Expected points:
+
+- Compute a limit per resource and take the smallest: heap allows about 8 (fewer with headroom), CPU allows 3.
+- N = 3, because CPU is the binding constraint; more concurrent renders only time-share the cores and raise latency.
+- Maximum throughput is about N divided by duration: 3 ÷ 2 s ≈ 1.5 renders per second.
+- A limit set far below the binding constraint is also a failure mode, because it rejects work the pod could handle.
+
+## REL-CL-003 — A controller acquires a semaphore permit, calls an expensive service, then calls `release()` without a `finally` block. What happens after a period of exceptions, and how do you fix it?
+
+Source: [Concurrency limits](../../wiki/reliability/concurrency-limits.md#worked-example)
+
+Expected points:
+
+- Each exception skips `release()` and permanently leaks one permit.
+- Once all permits leak, the endpoint rejects every request with 503 even after the dependency recovers, until the instance restarts.
+- Release in `finally`, and only after a successful acquire.
+- Bound the wait for a permit (for example with `tryAcquire` and a short timeout) and fail fast with 503 and `Retry-After` rather than waiting indefinitely.
+
+## REL-CL-004 — Six pods each allow eight concurrent reports against a database budget of 24 connections, and the team wants to scale to twelve pods. What should change and what risk remains?
+
+Source: [Concurrency limits](../../wiki/reliability/concurrency-limits.md#limits-are-per-instance)
+
+Expected points:
+
+- Limits are per instance: 6 × 8 = 48 already exceeds the 24-connection budget.
+- With a shared resource, the per-pod limit is the shared budget divided by the pod count: 24 ÷ 12 = 2.
+- Scaling out adds no report capacity; the cluster still runs about 24 reports at once.
+- Small per-pod limits plus uneven load balancing can produce 503s on busy pods while others are idle, so watch the 503 rate.
+
 ## REL-WB-001 — In write-behind caching, what is the loss window for one write, and where does the only copy of the write live during it?
 
 Source: [Write-behind caching](../../wiki/reliability/write-behind-caching.md#the-loss-window)
