@@ -38,6 +38,13 @@
 - Replaced the full app's service worker on Pages with one that clears its caches and unregisters itself, so browsers that installed the old app switch over on their next visit.
 - Added JavaScript tests for the daily pick and routes, and Python tests for the site variants.
 
+## 2026-10-24 — Concurrency limits learning session ingestion
+
+- Preserved the learning-session summary for topic 137 (concurrency limits) verbatim beneath capture metadata as a new immutable source under `sources/notes/reliability/`.
+- Added a focused [Concurrency limits](wiki/reliability/concurrency-limits.md) page (in-flight versus arrival limits and Little's Law, choosing the limit from the scarcest resource, bounded waits with 503 and `Retry-After`, a `Semaphore` permit-leak example, per-instance limits against a shared database budget, static versus adaptive limits), a library-note entry, and a cross-link from the resilience controls section.
+- Updated reliability, library-note, source-category, source-catalog, and root indexes; registered four review questions (REL-CL-001 through REL-CL-004), which feed the flashcards.
+- No documentation was fetched during the session; the Netflix and Resilience4j remarks and the reading list are marked unverified. The per-instance scaling point agrees with the existing claim that autoscaling is not a bulkhead; no conflicting wiki claims were identified.
+
 ## 2026-10-23 — Study site: device token helper and clearer token error
 
 - Raw device tokens stored in `PROGRESS_TOKEN_HASHES` instead of their hashes made the progress server exit at start, so the container restarted in a loop and every VPS deploy failed on llm-wiki. The server's error now names the entry and device and says it holds a raw token, without echoing the value.
