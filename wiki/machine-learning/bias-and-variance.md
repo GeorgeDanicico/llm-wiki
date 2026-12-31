@@ -12,6 +12,16 @@ Bias is error from assumptions that are too simple or too rigid, so the model ca
 
 Variance is how much the model's predictions would change if it were trained on a different sample of data. A high-variance model fits the noise as well as the signal, so small changes in the training data produce a noticeably different model. [Source](../../sources/notes/machine-learning/bias-and-variance-conversation.md#1-assistant)
 
+## Underfitting, good fit, and overfitting
+
+These three terms describe how well a model learns the real pattern in its training data versus memorizing random noise, and how well it performs on unseen data. [Source](../../sources/notes/machine-learning/model-fit-note.md)
+
+The note does not define each term separately. Combined with the definitions above, they can be read as follows (**agent synthesis**):
+
+- **Underfitting:** misses the real pattern, so it does poorly on both training and unseen data.
+- **Good fit:** learns the real pattern without memorizing the noise, so it also does well on unseen data.
+- **Overfitting:** memorizes noise along with the pattern, so it does well on training data but worse on unseen data.
+
 ## Telling them apart
 
 | | High bias (underfitting) | High variance (overfitting) |
@@ -43,6 +53,6 @@ The user's description of variance, learning so much from the training data that
 
 ## Source status and related knowledge
 
-This page synthesizes one user–AI assistant conversation. No external source was consulted, so the definitions, the error decomposition, the fixes, and the double-descent remark still need checking against a reference. No conflicting wiki claims were found.
+This page synthesizes one user–AI assistant conversation and one short user-supplied note whose original source was not stated. No external source was consulted, so the definitions, the error decomposition, the fixes, and the double-descent remark still need checking against a reference. No conflicting wiki claims were found.
 
-Sources: [captured bias and variance conversation](../../sources/notes/machine-learning/bias-and-variance-conversation.md), library entry [Bias and variance — conversation](../library/notes/bias-and-variance.md)
+Sources: [captured bias and variance conversation](../../sources/notes/machine-learning/bias-and-variance-conversation.md), [captured model-fit note](../../sources/notes/machine-learning/model-fit-note.md), library entry [Bias and variance — conversation](../library/notes/bias-and-variance.md)

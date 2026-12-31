@@ -50,3 +50,14 @@ Expected points:
 - Expected error is bias squared plus variance plus irreducible noise.
 - More flexibility usually lowers bias and raises variance, so choose the lowest total error on validation data.
 - It is not absolute: very large neural networks can sometimes fit training data perfectly and still generalize well (double descent).
+
+## ML-BV-006 — What do underfitting, good fit, and overfitting describe, and how do they differ?
+
+Source: [Bias and variance](../../wiki/machine-learning/bias-and-variance.md#underfitting-good-fit-and-overfitting)
+
+Expected points:
+
+- They describe how well a model learns the real pattern versus memorizing random noise, and how well it performs on unseen data.
+- Underfitting misses the real pattern and does poorly on both training and unseen data.
+- A good fit learns the pattern without memorizing noise and also does well on unseen data.
+- Overfitting memorizes noise, so it does well on training data but worse on unseen data.

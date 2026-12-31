@@ -1,5 +1,12 @@
 # Wiki Log
 
+## 2026-12-31 — Model-fit note ingestion
+
+- Preserved a short user-supplied note on underfitting, good fit, and overfitting verbatim as a new immutable source under `sources/notes/machine-learning/`.
+- Added a section to the [Bias and variance](wiki/machine-learning/bias-and-variance.md) page; the separate reading of each term is marked as agent synthesis.
+- Updated the library entry and the affected indexes; registered one review question (ML-BV-006).
+- The quoted text's original source was not stated. No conflicting wiki claims were identified.
+
 ## 2026-12-31 — Bias and variance conversation ingestion
 
 - Preserved a user–AI assistant conversation about bias and variance beneath capture metadata as a new immutable source under `sources/notes/machine-learning/`; the user's message is verbatim, and the assistant's reply is verbatim apart from omitted closing remarks about saving.

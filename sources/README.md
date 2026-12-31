@@ -20,6 +20,7 @@ Data-access notes are cataloged in the [data-access source index](notes/data-acc
 
 | Source | Type | Captured | Compiled knowledge |
 | --- | --- | --- | --- |
+| [`notes/machine-learning/model-fit-note.md`](notes/machine-learning/model-fit-note.md) | User-supplied note | 2026-12-31 | [Library entry](../wiki/library/notes/bias-and-variance.md), [Bias and variance](../wiki/machine-learning/bias-and-variance.md) |
 | [`notes/machine-learning/bias-and-variance-conversation.md`](notes/machine-learning/bias-and-variance-conversation.md) | User–AI assistant conversation | 2026-12-31 | [Library entry](../wiki/library/notes/bias-and-variance.md), [Bias and variance](../wiki/machine-learning/bias-and-variance.md) |
 | [`notes/language-models/large-reasoning-models-conversation.md`](notes/language-models/large-reasoning-models-conversation.md) | User–AI assistant conversation | 2026-12-24 | [Library entry](../wiki/library/notes/large-reasoning-models.md), [Large reasoning models](../wiki/language-models/large-reasoning-models.md) |
 | [`notes/distributed-systems/event-sourcing-conversation.md`](notes/distributed-systems/event-sourcing-conversation.md) | User–AI assistant conversation | 2026-12-13 | [Library entry](../wiki/library/notes/event-sourcing.md), [Event sourcing](../wiki/distributed-systems/event-sourcing.md) |
