@@ -53,6 +53,6 @@ The user's description of variance, learning so much from the training data that
 
 ## Source status and related knowledge
 
-This page synthesizes one user–AI assistant conversation and one short user-supplied note whose original source was not stated. No external source was consulted, so the definitions, the error decomposition, the fixes, and the double-descent remark still need checking against a reference. No conflicting wiki claims were found.
+This page synthesizes one user–AI assistant conversation and one short user-supplied note whose original source was not stated. No external source was consulted, so the definitions, the error decomposition, the fixes, and the double-descent remark still need checking against a reference. No conflicting wiki claims were found. Related page: [L1 and L2 regularization](regularization.md), which explains the regularization fixes listed above.
 
 Sources: [captured bias and variance conversation](../../sources/notes/machine-learning/bias-and-variance-conversation.md), [captured model-fit note](../../sources/notes/machine-learning/model-fit-note.md), library entry [Bias and variance — conversation](../library/notes/bias-and-variance.md)

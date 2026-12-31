@@ -1,5 +1,13 @@
 # Wiki Log
 
+## 2026-12-31 — L1 and L2 regularization conversation ingestion
+
+- Preserved a user–AI assistant conversation about regularization beneath capture metadata as a new immutable source under `sources/notes/machine-learning/`; the user's message is verbatim, and the assistant's reply is verbatim apart from an adjusted link target and omitted closing remarks about saving.
+- Added a focused [L1 and L2 regularization](wiki/machine-learning/regularization.md) page (the weight penalty, L1 versus L2, choosing lambda, and a common misconception) and a library-note entry; linked it from the bias and variance page.
+- Recorded the correction to the user's description of its purpose (it reduces overfitting; underfitting is a side effect of too much).
+- Updated machine-learning, library-note, source-category, source-catalog, and root indexes; registered three review questions (ML-REG-001 through ML-REG-003), which feed the flashcards.
+- The assistant's claims come from general knowledge and are unverified. No conflicting wiki claims were identified.
+
 ## 2026-12-31 — Model-fit note ingestion
 
 - Preserved a short user-supplied note on underfitting, good fit, and overfitting verbatim as a new immutable source under `sources/notes/machine-learning/`.
