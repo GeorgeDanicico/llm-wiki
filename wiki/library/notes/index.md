@@ -5,6 +5,7 @@
 - [Upstream and downstream dependencies — conversation](upstream-downstream-dependencies.md) — user–AI assistant conversation covering the service-call definition, a three-service authentication example, the opposite supply-chain convention, and event-driven direction.
 - [105. Time-to-live selection — learning session](ttl-selection.md) — user-supplied learning-session summary covering the staleness-versus-refresh-load trade-off, hot keys divided by TTL, staleness-first selection, and the TTL as an invalidation backstop.
 - [106. Cache invalidation races — learning session](cache-invalidation-races.md) — user-supplied learning-session summary covering a reader's stale fill after a writer's delete, TTL-bounded damage, timeline reading, and why delete-first widens the window.
+- [137. Concurrency limits — learning session](concurrency-limits.md) — user-supplied learning-session summary covering in-flight limits versus rate limits, choosing the limit from the scarcest resource, bounded waits, permit leaks, and per-instance limits.
 - [004. Dependency injection — learning session](dependency-injection.md) — user-supplied learning-session summary covering constructor injection versus constructing inside a class, injection styles, and over-long constructors.
 - [003. Dependency inversion — learning session](dependency-inversion.md) — user-supplied learning-session summary covering business-owned ports, infrastructure adapters, leaky ports, and the distinction from dependency injection.
 - [System Design Fundamentals](system-design-fundamentals.md) — user-supplied technical note about reliability, CAP, service state, partitioning, replication, and consistency models.
@@ -17,6 +18,7 @@
 - [103. Write-through caching — learning session](write-through-caching.md) — user-supplied learning-session summary covering the synchronous write path, write latency, consistency assumptions, concurrent-writer staleness, and bypassing writers.
 - [103. Write-through caching — second learning session](write-through-caching-transactional.md) — user-supplied learning-session summary covering the latency comparison with cache-aside, the read-through pairing, a cache written before the transaction commits, bypassing writers, and write-heavy fit.
 - [121. Connection versus request timeouts — learning session](connection-vs-request-timeouts.md) — user-supplied learning-session summary covering pool-acquisition, connect, read, and overall timeouts and which wait each bounds.
+- [104. Write-behind caching — learning session](write-behind-caching.md) — user-supplied learning-session summary covering the asynchronous write path, the loss window, crash, eviction, and flush-failure loss, and durability-based fit.
 - [Cache Stampedes — Study Notes](cache-stampedes.md) — user-supplied study note covering cache-miss storms, coalescing, expiry jitter, stale serving, and overload protection.
 - [Optimistic Locking](optimistic-locking.md) — user-supplied learning note covering version checks, safe retries, JPA, and stale-form reconciliation.
 

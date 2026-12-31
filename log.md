@@ -46,6 +46,26 @@
 - Replaced the full app's service worker on Pages with one that clears its caches and unregisters itself, so browsers that installed the old app switch over on their next visit.
 - Added JavaScript tests for the daily pick and routes, and Python tests for the site variants.
 
+## 2026-11-02 — Write-behind caching learning session ingestion
+
+- Preserved the learning-session summary for topic 104 (write-behind caching) verbatim beneath capture metadata as a new immutable source under `sources/notes/reliability/`.
+- Added a focused [Write-behind caching](wiki/reliability/write-behind-caching.md) page (asynchronous write path with batching and coalescing, the loss window, crash, eviction, and flush-failure loss, a flusher that drops a write, a gold-balance restart scenario, durability-based fit, Hazelcast and Redis remarks) and a library-note entry; linked it from the write-through caching page.
+- Updated reliability, library-note, source-category, source-catalog, and root indexes; registered five review questions (REL-WB-001 through REL-WB-005), which feed the flashcards.
+- The Hazelcast and Redis remarks were checked against their documentation at the end of the session; the worked examples and fit guidance are not externally verified. No conflicting wiki claims were identified.
+
+## 2026-10-24 — Concurrency limits learning session ingestion
+
+- Preserved the learning-session summary for topic 137 (concurrency limits) verbatim beneath capture metadata as a new immutable source under `sources/notes/reliability/`.
+- Added a focused [Concurrency limits](wiki/reliability/concurrency-limits.md) page (in-flight versus arrival limits and Little's Law, choosing the limit from the scarcest resource, bounded waits with 503 and `Retry-After`, a `Semaphore` permit-leak example, per-instance limits against a shared database budget, static versus adaptive limits), a library-note entry, and a cross-link from the resilience controls section.
+- Updated reliability, library-note, source-category, source-catalog, and root indexes; registered four review questions (REL-CL-001 through REL-CL-004), which feed the flashcards.
+- No documentation was fetched during the session; the Netflix and Resilience4j remarks and the reading list are marked unverified. The per-instance scaling point agrees with the existing claim that autoscaling is not a bulkhead; no conflicting wiki claims were identified.
+
+## 2026-10-23 — Study site: device token helper and clearer token error
+
+- Raw device tokens stored in `PROGRESS_TOKEN_HASHES` instead of their hashes made the progress server exit at start, so the container restarted in a loop and every VPS deploy failed on llm-wiki. The server's error now names the entry and device and says it holds a raw token, without echoing the value.
+- Added `scripts/new_device_token.py`, which creates a token and prints the `name:sha256hex` entry to store, or hashes an existing token from stdin with `--hash-only`. `README.md` and the server's docstring now point to it. No knowledge content changed.
+- Validation: `python3 scripts/validate.py --base origin/main` and `python3 -m unittest discover -s tests`.
+
 ## 2026-10-22 — Dependency injection learning session ingestion
 
 - Preserved the learning-session summary for topic 004 (dependency injection) verbatim beneath capture metadata as a new immutable source under `sources/notes/architecture/`.
