@@ -1,5 +1,13 @@
 # Wiki Log
 
+## 2026-12-24 — Large reasoning models conversation ingestion
+
+- Preserved a user–AI assistant conversation about large reasoning models beneath capture metadata as a new immutable source under `sources/notes/language-models/`; the user's message is verbatim, and the assistant's reply is verbatim apart from an adjusted link target and an omitted closing offer to save.
+- Added a focused [Large reasoning models](wiki/language-models/large-reasoning-models.md) page (post-training, reward sources, distillation, the latency, cost, and accuracy trade-off, and choosing a reasoning level) and a library-note entry.
+- Recorded four corrections to the user's explanation: training stage, human feedback as only one reward source, step-level process reward models, and the wider cause of latency.
+- Updated language-models, library-note, source-category, source-catalog, and root indexes; registered five review questions (LLM-LRM-001 through LLM-LRM-005), which feed the flashcards.
+- The assistant's claims come from general knowledge and are unverified, notably the DeepSeek-R1 statements. No conflicting wiki claims were identified.
+
 ## 2026-12-13 — Event sourcing conversation ingestion
 
 - Preserved a user–AI assistant conversation about event sourcing beneath capture metadata as a new immutable source under `sources/notes/distributed-systems/`; the user's notes and messages are verbatim, and a fetched Microsoft Azure Architecture Center page is summarized with one short quotation.
