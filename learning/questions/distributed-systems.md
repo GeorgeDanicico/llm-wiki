@@ -263,3 +263,61 @@ Expected points:
 - A crash between them can leave a durable `requested` attempt with no queued work.
 - An outbox or durable change stream connects publication to committed database state.
 - The consumer and worker must still handle duplicate delivery idempotently.
+
+## DIST-ES-001 — In an event-sourced system, what is stored instead of current state, and how is current state obtained?
+
+Source: [Event sourcing](../../wiki/distributed-systems/event-sourcing.md#core-concepts)
+
+Expected points:
+
+- Every state change is stored as an immutable event describing a business step, named in the past tense.
+- Events are appended to a stream, usually one stream per entity such as an order.
+- Current state is rebuilt by loading the entity's stream and folding each event into the state, starting from empty.
+- Mistakes are undone with a compensating event, never by editing or deleting past events.
+
+## DIST-ES-002 — Why do event-sourced systems add read models, and what trade-offs do they bring?
+
+Source: [Event sourcing](../../wiki/distributed-systems/event-sourcing.md#read-models-and-cqrs)
+
+Expected points:
+
+- The event store reads one entity's stream well but cannot answer queries across many entities.
+- Projections subscribe to events and maintain query-friendly views.
+- Read models are eventually consistent and can lag behind the latest events.
+- They are disposable and can be rebuilt by replaying events; separating writes from reads this way is CQRS.
+- Projection handlers must be idempotent because delivery is usually at least once.
+
+## DIST-ES-003 — What problem do snapshots solve, and why are they not the source of truth?
+
+Source: [Event sourcing](../../wiki/distributed-systems/event-sourcing.md#snapshots)
+
+Expected points:
+
+- Replaying thousands of events on every load is slow.
+- A snapshot saves the state at some version; loading reads the snapshot plus only the later events.
+- The event stream remains the source of truth.
+- Snapshots can be deleted and regenerated from the stream.
+
+## DIST-ES-004 — Two commands read order 42 at version 5 and both try to append a cancellation. What does optimistic concurrency do?
+
+Source: [Event sourcing](../../wiki/distributed-systems/event-sourcing.md#optimistic-concurrency)
+
+Expected points:
+
+- Each append carries the expected version, here 5.
+- The first append succeeds and moves the stream to version 6.
+- The second append is rejected because the stream is no longer at version 5.
+- The rejected command reloads, re-checks its decision against the new state, and retries or gives up.
+- It assumes conflicts are rare rather than absent, and protects one stream only; cross-entity conflicts need application reconciliation.
+
+## DIST-ES-005 — A team wants event sourcing for user profiles "to have an audit log". How would you evaluate the choice?
+
+Source: [Event sourcing](../../wiki/distributed-systems/event-sourcing.md#when-it-is-worth-the-cost)
+
+Expected points:
+
+- Microsoft's guidance calls the pattern complex and costly to migrate to or from, and says traditional data management suffices for most systems.
+- It pays off when history is a business requirement, such as ledgers, order lifecycles, inventory movements, insurance as-of questions, or regulated replay.
+- User profiles are a typical CRUD warning sign.
+- An audit table, temporal tables, or change data capture can provide an audit trail more cheaply.
+- If adopted, limit it to one bounded context, design intent-based events, plan versioning, and keep personal data out of events.
