@@ -1,5 +1,6 @@
 # Notes
 
+- [Bias and variance — conversation](bias-and-variance.md) — user explanation of bias and variance with an AI-assistant correction to the definition of bias, a diagnosis table, and the tradeoff.
 - [Large reasoning models — conversation](large-reasoning-models.md) — user explanation of reasoning models with AI-assistant corrections on training stages, reward sources, distillation, and the latency, cost, and accuracy trade-off.
 - [Event sourcing — conversation](event-sourcing.md) — user notes on event sourcing with AI-assistant feedback, a Microsoft guidance check, and examples of when the pattern is worth its cost.
 - [Upstream and downstream dependencies — conversation](upstream-downstream-dependencies.md) — user–AI assistant conversation covering the service-call definition, a three-service authentication example, the opposite supply-chain convention, and event-driven direction.

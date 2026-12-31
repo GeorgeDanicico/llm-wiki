@@ -5,6 +5,7 @@ Active-recall prompts covering recall, explanation, comparison, application, and
 ## Topics
 
 - [Language models](questions/language-models.md)
+- [Machine learning](questions/machine-learning.md)
 - [Java and JVM](questions/java.md)
 - [Frameworks](questions/frameworks.md)
 - [Data access](questions/data-access.md)
