@@ -1,5 +1,13 @@
 # Wiki Log
 
+## 2026-12-31 — Bias and variance conversation ingestion
+
+- Preserved a user–AI assistant conversation about bias and variance beneath capture metadata as a new immutable source under `sources/notes/machine-learning/`; the user's message is verbatim, and the assistant's reply is verbatim apart from omitted closing remarks about saving.
+- Started a machine-learning topic area with a focused [Bias and variance](wiki/machine-learning/bias-and-variance.md) page (definitions, diagnosis from training and validation error, typical fixes, the tradeoff, and a common misconception) and a library-note entry.
+- Recorded the correction to the user's definition of bias (relying on an unimportant pattern versus being unable to represent the real one).
+- Added machine-learning topic, source-category, and question files; updated library-note, source-catalog, question, and root indexes; registered five review questions (ML-BV-001 through ML-BV-005), which feed the flashcards.
+- The assistant's claims come from general knowledge and are unverified. No conflicting wiki claims were identified.
+
 ## 2026-12-24 — Large reasoning models conversation ingestion
 
 - Preserved a user–AI assistant conversation about large reasoning models beneath capture metadata as a new immutable source under `sources/notes/language-models/`; the user's message is verbatim, and the assistant's reply is verbatim apart from an adjusted link target and an omitted closing offer to save.
