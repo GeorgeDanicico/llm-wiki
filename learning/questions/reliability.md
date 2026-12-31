@@ -406,6 +406,86 @@ Expected points:
 - Keep a TTL as a backstop.
 
 
+## REL-CIR-001 — In cache-aside with update-then-delete, how can a reader put a stale value back into the cache after the writer's delete?
+
+Source: [Cache invalidation races](../../wiki/reliability/cache-invalidation-races.md#the-race)
+
+Expected points:
+
+- The reader's miss path (read from the database, then write to the cache) is not atomic.
+- The reader reads the old value, then pauses; the writer commits the new value and deletes the key, which is still empty.
+- The reader's late `SET` writes the old value, so the invalidation is lost.
+
+## REL-CIR-002 — After an invalidation race, how long does the stale value stay in the cache?
+
+Source: [Cache invalidation races](../../wiki/reliability/cache-invalidation-races.md#how-long-the-stale-value-lives)
+
+Expected points:
+
+- Until the TTL expires, counted from the reader's late `SET`, not from the write.
+- Or until the next write's delete clears it.
+- With no TTL it can stay indefinitely, so the TTL is the safety net that caps the damage.
+
+## REL-CIR-003 — Given an interleaved timeline of a cache-aside reader and a writer, what one question tells you whether the cache ends stale?
+
+Source: [Cache invalidation races](../../wiki/reliability/cache-invalidation-races.md#reading-a-timeline)
+
+Expected points:
+
+- Which happened last: the reader's `SET` or the writer's `DEL`?
+- If the `SET` came last, the cache holds the stale value.
+- If the `DEL` came last, it removes the stale value and the next read loads the fresh one.
+
+## REL-CIR-004 — A teammate proposes deleting the cache key before updating the database to avoid stale reads. Does it work?
+
+Source: [Cache invalidation races](../../wiki/reliability/cache-invalidation-races.md#delete-first-does-not-fix-it)
+
+Expected points:
+
+- No: it widens the race window.
+- Between the delete and the commit, any reader misses, reads the old value from the database, and caches it.
+- A database failure after the delete is mostly harmless (one extra miss); the real problem is the larger window.
+
+## REL-TTL-001 — What two things does a cache TTL trade against each other, and which should you decide first?
+
+Source: [TTL selection](../../wiki/reliability/ttl-selection.md#choosing-a-ttl)
+
+Expected points:
+
+- Staleness (how out of date a cached value may be) against refresh load (reloads that expiry sends to the database).
+- Decide the acceptable staleness first: it is a business limit and sets the maximum TTL.
+- Then compute the refresh load and check that the database can absorb it.
+
+## REL-TTL-002 — 2,000 hot keys are cached with a 60-second TTL. About how many reloads per second does expiry cause, and what happens at a 6-second TTL?
+
+Source: [TTL selection](../../wiki/reliability/ttl-selection.md#estimating-refresh-load)
+
+Expected points:
+
+- About 33 per second on average (2,000 / 60), because each hot key misses about once per TTL regardless of traffic.
+- At 6 seconds, about 333 per second: a TTL ten times shorter means ten times the load.
+- The average hides bursts when keys were cached, and so expire, together.
+
+## REL-TTL-003 — Your staleness budget requires a TTL whose refresh load exceeds the database's headroom. What does that tell you, and what are your options?
+
+Source: [TTL selection](../../wiki/reliability/ttl-selection.md#choosing-a-ttl)
+
+Expected points:
+
+- A TTL alone cannot meet that staleness budget.
+- Negotiate the budget with the product owner, or invalidate on write and use a longer TTL as a backstop, or do not cache that data.
+- Do not simply lengthen the TTL to fit the database, because that silently changes a business decision.
+
+## REL-TTL-004 — You delete the cache key on every write. Why can the TTL be longer, and what does that longer TTL now cost?
+
+Source: [TTL selection](../../wiki/reliability/ttl-selection.md#the-ttl-as-a-backstop)
+
+Expected points:
+
+- Normal freshness comes from the invalidation, so the TTL no longer has to match the staleness budget, and refresh load drops.
+- Invalidation can be missed: a reader race, a failed delete, or a writer that bypasses the code.
+- Then only the TTL ends the staleness, so a longer TTL means a longer worst case; it becomes "how long we can tolerate a missed invalidation".
+
 ## REL-CL-001 — Why does a concurrency limit protect a slow, expensive endpoint better than a rate limit does?
 
 Source: [Concurrency limits](../../wiki/reliability/concurrency-limits.md#what-a-concurrency-limit-counts)
