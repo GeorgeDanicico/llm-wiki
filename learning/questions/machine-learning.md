@@ -61,3 +61,34 @@ Expected points:
 - Underfitting misses the real pattern and does poorly on both training and unseen data.
 - A good fit learns the pattern without memorizing noise and also does well on unseen data.
 - Overfitting memorizes noise, so it does well on training data but worse on unseen data.
+
+## ML-REG-001 — What do L1 and L2 regularization add to the loss function, and which problem are they meant to reduce?
+
+Source: [L1 and L2 regularization](../../wiki/machine-learning/regularization.md)
+
+Expected points:
+
+- They add λ times a penalty on the size of the weights to the prediction error.
+- They are meant to reduce overfitting.
+- Underfitting is a side effect of too much regularization, not something it fixes.
+
+## ML-REG-002 — How do L1 and L2 differ in their penalty and their effect on the weights?
+
+Source: [L1 and L2 regularization](../../wiki/machine-learning/regularization.md#l1-versus-l2)
+
+Expected points:
+
+- L1 (lasso) penalizes the sum of absolute weights and can push some weights to exactly 0, effectively selecting features.
+- L2 (ridge) penalizes the sum of squared weights and shrinks them towards 0, rarely exactly 0.
+- L1 suits cases where few features matter; L2 suits many small contributions or correlated features.
+
+## ML-REG-003 — What happens when lambda is 0 and when it is too large, and how do you choose a value?
+
+Source: [L1 and L2 regularization](../../wiki/machine-learning/regularization.md#choosing-lambda)
+
+Expected points:
+
+- At 0 there is no penalty, so the model is more prone to overfitting but does not necessarily overfit.
+- Too large a value squeezes the weights towards 0 and the model underfits.
+- Try non-negative values on a log scale and keep the one with the lowest validation error, not training error.
+- Raising lambda usually lowers variance and raises bias.
