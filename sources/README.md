@@ -20,6 +20,7 @@ Data-access notes are cataloged in the [data-access source index](notes/data-acc
 
 | Source | Type | Captured | Compiled knowledge |
 | --- | --- | --- | --- |
+| [`notes/machine-learning/random-forests-conversation.md`](notes/machine-learning/random-forests-conversation.md) | User–AI assistant conversation | 2026-12-31 | [Library entry](../wiki/library/notes/random-forests.md), [Random forests](../wiki/machine-learning/random-forests.md) |
 | [`notes/machine-learning/cross-validation-conversation.md`](notes/machine-learning/cross-validation-conversation.md) | User–AI assistant conversation | 2026-12-31 | [Library entry](../wiki/library/notes/cross-validation.md), [Cross-validation](../wiki/machine-learning/cross-validation.md) |
 | [`notes/machine-learning/regularization-conversation.md`](notes/machine-learning/regularization-conversation.md) | User–AI assistant conversation | 2026-12-31 | [Library entry](../wiki/library/notes/regularization.md), [L1 and L2 regularization](../wiki/machine-learning/regularization.md) |
 | [`notes/machine-learning/model-fit-note.md`](notes/machine-learning/model-fit-note.md) | User-supplied note | 2026-12-31 | [Library entry](../wiki/library/notes/bias-and-variance.md), [Bias and variance](../wiki/machine-learning/bias-and-variance.md) |

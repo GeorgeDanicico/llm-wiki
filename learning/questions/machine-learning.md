@@ -131,3 +131,54 @@ Expected points:
 
 - For time-ordered data, validate on later data than the model was trained on.
 - For related records, such as several from one patient, keep them in the same fold.
+
+## ML-RF-001 — How does a random forest combine its trees for classification and for regression?
+
+Source: [Random forests](../../wiki/machine-learning/random-forests.md#classification-and-regression-side-by-side)
+
+Expected points:
+
+- Every tree answers the same question.
+- Classification takes a vote; scikit-learn does this by averaging class probabilities and picking the highest.
+- Regression averages the trees' numeric predictions.
+
+## ML-RF-002 — What makes the trees in a random forest different, and why does that help?
+
+Source: [Random forests](../../wiki/machine-learning/random-forests.md#how-the-forest-works)
+
+Expected points:
+
+- Each tree trains on a random sample of rows drawn with replacement.
+- Many forests also consider only a random subset of features at each split.
+- Single deep trees tend to overfit, but different trees make different mistakes that partly cancel out when combined.
+
+## ML-RF-003 — How does a decision tree choose its splits?
+
+Source: [Random forests](../../wiki/machine-learning/random-forests.md#how-one-tree-is-built)
+
+Expected points:
+
+- It tries thresholds on the available features and keeps the best-scoring split, then repeats in each child until a stopping rule applies.
+- Regression looks for the largest drop in squared error; classification looks for purer groups, usually measured with Gini impurity.
+- The search is greedy: it does not check whether another split would lead to a better tree later.
+
+## ML-RF-004 — What determines how deep a tree grows, and how can you limit it?
+
+Source: [Random forests](../../wiki/machine-learning/random-forests.md#depth-and-features-used)
+
+Expected points:
+
+- By default, scikit-learn trees grow until leaves have identical targets or too few rows to split.
+- `max_depth`, `min_samples_leaf`, and `min_samples_split` limit growth.
+- Too shallow underfits, while very deep individual trees overfit.
+
+## ML-RF-005 — What does a random forest's feature importance tell you, and what are its limits?
+
+Source: [Random forests](../../wiki/machine-learning/random-forests.md#feature-importance)
+
+Expected points:
+
+- It reflects how much a feature's splits reduced error across all the trees.
+- It does not show causation.
+- Related features can share credit, and features with many distinct values can be favoured.
+- Permutation importance on the test set is a useful cross-check.

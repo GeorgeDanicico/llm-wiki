@@ -1,5 +1,12 @@
 # Wiki Log
 
+## 2026-12-31 — Random forests conversation ingestion
+
+- Preserved a user–AI assistant conversation about random forests beneath capture metadata as a new immutable source under `sources/notes/machine-learning/`; the presentation changes, including a text version of the diagram, are listed in its metadata.
+- Added a focused [Random forests](wiki/machine-learning/random-forests.md) page (classification and regression diagram, how the forest and its trees work, depth, and feature importance) and a library-note entry; linked it from the bias and variance page.
+- Updated machine-learning, library-note, source-category, source-catalog, and root indexes; registered five review questions (ML-RF-001 through ML-RF-005), which feed the flashcards.
+- The assistant's claims come from general knowledge and are unverified, and the example code was not run. No conflicting wiki claims were identified.
+
 ## 2026-12-31 — Cross-validation conversation ingestion
 
 - Preserved a user–AI assistant conversation about cross-validation beneath capture metadata as a new immutable source under `sources/notes/machine-learning/`; the user's message is verbatim, and the assistant's reply is verbatim apart from adjusted link targets and omitted closing remarks about saving.
