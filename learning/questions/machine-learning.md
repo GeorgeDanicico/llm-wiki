@@ -93,6 +93,45 @@ Expected points:
 - Try non-negative values on a log scale and keep the one with the lowest validation error, not training error.
 - Raising lambda usually lowers variance and raises bias.
 
+## ML-CV-001 — What happens in each round of k-fold cross-validation, and what do you do with the results?
+
+Source: [Cross-validation](../../wiki/machine-learning/cross-validation.md#how-k-fold-works)
+
+Expected points:
+
+- The data is split once into k equal folds.
+- Each round trains a new model from scratch on k − 1 folds and validates it on the remaining fold.
+- Each example is used for validation exactly once and for training k − 1 times.
+- The k validation scores are averaged.
+
+## ML-CV-002 — Why use cross-validation instead of a single training and validation split, and what does it cost?
+
+Source: [Cross-validation](../../wiki/machine-learning/cross-validation.md)
+
+Expected points:
+
+- It estimates performance on unseen data without relying on one lucky or unlucky split.
+- It requires training k times, so it is less common for very large models.
+
+## ML-CV-003 — How would you use cross-validation to choose lambda, and why keep a separate test set?
+
+Source: [Cross-validation](../../wiki/machine-learning/cross-validation.md#using-it-to-choose-a-model)
+
+Expected points:
+
+- Run cross-validation for each candidate value and pick the one with the best average score.
+- Usually retrain on all the training data with the chosen value.
+- The winning validation score is slightly optimistic because it was used to make the choice, so the test set stays outside the loop.
+
+## ML-CV-004 — When can random folds give misleading results, and what should you do instead?
+
+Source: [Cross-validation](../../wiki/machine-learning/cross-validation.md#costs-and-limits)
+
+Expected points:
+
+- For time-ordered data, validate on later data than the model was trained on.
+- For related records, such as several from one patient, keep them in the same fold.
+
 ## ML-RF-001 — How does a random forest combine its trees for classification and for regression?
 
 Source: [Random forests](../../wiki/machine-learning/random-forests.md#classification-and-regression-side-by-side)

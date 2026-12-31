@@ -1,6 +1,7 @@
 # Notes
 
 - [Random forests — conversation](random-forests.md) — user explanation of random forests with AI-assistant additions on voting, averaging, tree building, depth, and feature importance.
+- [Cross-validation — conversation](cross-validation.md) — user explanation of cross-validation with AI-assistant additions on k-fold, score averaging, choosing settings, and the test set.
 - [L1 and L2 regularization — conversation](regularization.md) — user explanation of regularization with an AI-assistant correction about its purpose, an L1 and L2 comparison, and advice on choosing lambda.
 - [Bias and variance — conversation](bias-and-variance.md) — user explanation of bias and variance with an AI-assistant correction to the definition of bias, a diagnosis table, and the tradeoff.
 - [Large reasoning models — conversation](large-reasoning-models.md) — user explanation of reasoning models with AI-assistant corrections on training stages, reward sources, distillation, and the latency, cost, and accuracy trade-off.

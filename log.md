@@ -7,6 +7,13 @@
 - Updated machine-learning, library-note, source-category, source-catalog, and root indexes; registered five review questions (ML-RF-001 through ML-RF-005), which feed the flashcards.
 - The assistant's claims come from general knowledge and are unverified, and the example code was not run. No conflicting wiki claims were identified.
 
+## 2026-12-31 — Cross-validation conversation ingestion
+
+- Preserved a user–AI assistant conversation about cross-validation beneath capture metadata as a new immutable source under `sources/notes/machine-learning/`; the user's message is verbatim, and the assistant's reply is verbatim apart from adjusted link targets and omitted closing remarks about saving.
+- Added a focused [Cross-validation](wiki/machine-learning/cross-validation.md) page (k-fold, choosing a model, costs and limits, and how the first definition was refined) and a library-note entry; linked it from the bias and variance and regularization pages.
+- Updated machine-learning, library-note, source-category, source-catalog, and root indexes; registered four review questions (ML-CV-001 through ML-CV-004), which feed the flashcards.
+- The assistant's claims come from general knowledge and are unverified. No conflicting wiki claims were identified.
+
 ## 2026-12-31 — L1 and L2 regularization conversation ingestion
 
 - Preserved a user–AI assistant conversation about regularization beneath capture metadata as a new immutable source under `sources/notes/machine-learning/`; the user's message is verbatim, and the assistant's reply is verbatim apart from an adjusted link target and omitted closing remarks about saving.

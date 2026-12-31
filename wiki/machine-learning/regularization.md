@@ -36,6 +36,6 @@ The user first described regularization as preventing both overfitting and under
 
 ## Source status and related knowledge
 
-This page synthesizes one user–AI assistant conversation. No external source was consulted, so the comparison of L1 and L2 and the advice on choosing λ still need checking against a reference. No conflicting wiki claims were found; [Bias and variance](bias-and-variance.md#telling-them-apart) also lists more regularization as a fix for high variance and less as a fix for high bias.
+This page synthesizes one user–AI assistant conversation. No external source was consulted, so the comparison of L1 and L2 and the advice on choosing λ still need checking against a reference. No conflicting wiki claims were found; [Bias and variance](bias-and-variance.md#telling-them-apart) also lists more regularization as a fix for high variance and less as a fix for high bias. [Cross-validation](cross-validation.md#using-it-to-choose-a-model) describes how to compare λ values across several splits.
 
 Sources: [captured regularization conversation](../../sources/notes/machine-learning/regularization-conversation.md), library entry [L1 and L2 regularization — conversation](../library/notes/regularization.md)

@@ -5,7 +5,7 @@ This index is the entry point for the compiled knowledge base. Source material i
 ## Topics
 
 - [Language models](language-models/index.md) — text tokens, tokenization, model-dependent token counts, and large reasoning models.
-- [Machine learning](machine-learning/index.md) — bias, variance, underfitting, overfitting, L1 and L2 regularization, and random forests.
+- [Machine learning](machine-learning/index.md) — bias, variance, underfitting, overfitting, L1 and L2 regularization, cross-validation, and random forests.
 - [Java and JVM](java/index.md) — concurrency, memory behavior, production profiling, in-process caching, string semantics, and task execution.
 - [Frameworks](frameworks/index.md) — Spring transactions, bean lifecycle, dependency resolution, and scopes.
 - [Data access](data-access/index.md) — JPA behavior, optimistic locking, and evidence-driven database performance diagnosis.
